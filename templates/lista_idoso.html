@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Idosos cadastrados{% endblock %}
+{% block content %}
+<h2 class="text-xl font-semibold mb-4">Lista de Idosos</h2>
+<ul class="space-y-2">
+    {% for idoso in idosos %}
+        <li>
+            <a href="{% url 'idoso_detail' idoso.id %}" class="block p-3 bg-white rounded shadow hover:bg-blue-50">
+                {{ idoso.nome }} - {{ idoso.idade }} anos
+            </a>
+        </li>
+    {% empty %}
+        <p>Nenhum idoso cadastrado ainda.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

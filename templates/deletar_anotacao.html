@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Exclusão{% endblock %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Excluir Anotação</h2>
+<p>Tem certeza que deseja excluir esta anotação?</p>
+<form method="post" class="mt-4">
+    {% csrf_token %}
+    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Sim, excluir</button>
+    <a href="{% url 'idoso_detail' object.idoso.id %}" class="ml-4 text-blue-600 hover:underline">Cancelar</a>
+</form>
+{% endblock %}
